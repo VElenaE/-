@@ -1,0 +1,558 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Зерна для настроения</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+
+:root {
+    --lemon: #f3ed75;
+    --yellow: #f8d94e;
+    --light-yellow: #fffbdc;
+    --green: #526b3e;
+    --soft-green: #dce8c9;
+    --dark: #292d20;
+    --white: #fffef7;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--light-yellow);
+    color: var(--dark);
+}
+
+/* Шапка */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 8%;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: var(--green);
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--dark);
+    font-size: 14px;
+    font-weight: 600;
+    transition: color .3s;
+}
+
+nav a:hover {
+    color: var(--green);
+}
+
+/* Главный экран */
+
+.hero {
+    position: relative;
+    min-height: 570px;
+    padding: 85px 8%;
+    display: flex;
+    align-items: center;
+    background:
+        radial-gradient(circle at 85% 25%, #f3ed75 0, transparent 30%),
+        linear-gradient(120deg, #fffbdc, #f8efad);
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 650px;
+    position: relative;
+    z-index: 2;
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    color: var(--green);
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 7vw, 82px);
+    line-height: 1.05;
+    margin: 22px 0;
+}
+
+h1 span {
+    color: var(--green);
+}
+
+.hero-description {
+    font-size: 19px;
+    color: #6b6b4d;
+    line-height: 1.6;
+}
+
+.hero-decoration {
+    position: absolute;
+    right: 9%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 310px;
+    height: 310px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #f5dc52, #d5d85f);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 135px;
+    box-shadow: 0 25px 60px #7c833c30;
+}
+
+/* Центральная надпись */
+
+.slogan {
+    background: var(--green);
+    color: white;
+    padding: 75px 8%;
+    text-align: center;
+}
+
+.slogan-label {
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 12px;
+    color: var(--lemon);
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.slogan h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 5vw, 53px);
+    line-height: 1.25;
+    max-width: 950px;
+    margin: auto;
+}
+
+.slogan h2 span {
+    color: var(--lemon);
+}
+
+/* Общие заголовки */
+
+section {
+    padding: 75px 8%;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.section-subtitle {
+    color: #77775e;
+    margin-bottom: 35px;
+}
+
+/* Линия напитков */
+
+.drink-line-section {
+    background: var(--white);
+}
+
+.drink-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 35px;
+    padding: 20px 0;
+}
+
+.drink-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    text-decoration: none;
+    color: var(--dark);
+    font-size: 17px;
+    font-weight: 700;
+    transition: color .3s, transform .3s;
+}
+
+.drink-link:hover {
+    color: var(--green);
+    transform: translateY(-4px);
+}
+
+.drink-link img {
+    width: 2cm;
+    height: 2cm;
+    object-fit: cover;
+    border-radius: 14px;
+    background: var(--lemon);
+}
+
+/* Карточки напитков */
+
+.products {
+    background: #f4f0a8;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.card {
+    background: var(--white);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px #35391b12;
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.card:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 22px 40px #35391b25;
+}
+
+.card-image {
+    height: 240px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #f7e98b, #e5d45c);
+    position: relative;
+}
+
+.card-image img {
+    width: 145px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 20px;
+    transition: transform .4s;
+}
+
+.card:hover .card-image img {
+    transform: scale(1.08) rotate(-3deg);
+}
+
+.card:nth-child(2) .card-image {
+    background: linear-gradient(135deg, #d9e7bd, #91aa70);
+}
+
+.card:nth-child(3) .card-image {
+    background: linear-gradient(135deg, #f9e6a1, #d7c36e);
+}
+
+.card-content {
+    padding: 25px;
+    text-align: center;
+}
+
+.card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #77775e;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Сетка тегов */
+
+.tags-section {
+    background: var(--white);
+    text-align: center;
+}
+
+.tags {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    max-width: 850px;
+    margin: 35px auto 0;
+}
+
+.tag {
+    padding: 17px 15px;
+    background: var(--light-yellow);
+    border: 1px solid #e8df8b;
+    border-radius: 16px;
+    font-weight: 600;
+    color: var(--green);
+    transition: .3s;
+}
+
+.tag:hover {
+    background: var(--green);
+    color: white;
+    transform: translateY(-4px);
+}
+
+/* Подвал */
+
+footer {
+    background: var(--dark);
+    color: var(--white);
+    padding: 35px 20px;
+    text-align: center;
+}
+
+footer h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+footer p {
+    color: var(--lemon);
+    font-size: 13px;
+}
+
+/* Адаптивность */
+
+@media (max-width: 850px) {
+    .hero {
+        min-height: 650px;
+        align-items: flex-start;
+    }
+
+    .hero-decoration {
+        width: 220px;
+        height: 220px;
+        font-size: 95px;
+        right: 8%;
+        top: auto;
+        bottom: 35px;
+        transform: none;
+    }
+
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 560px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        gap: 20px;
+    }
+
+    .hero {
+        min-height: 570px;
+        padding: 65px 6%;
+    }
+
+    .hero-decoration {
+        width: 175px;
+        height: 175px;
+        font-size: 75px;
+        right: 10%;
+        bottom: 25px;
+    }
+
+    section {
+        padding: 55px 6%;
+    }
+
+    .section-title {
+        font-size: 32px;
+    }
+
+    .drink-line {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tags {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .slogan {
+        padding: 60px 7%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Зерна <span>для настроения</span></div>
+
+    <nav>
+        <a href="#drinks">Напитки</a>
+        <a href="#products">Наше меню</a>
+        <a href="#atmosphere">Атмосфера</a>
+    </nav>
+</header>
+
+<main>
+
+    <!-- Главный экран -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="eyebrow">Coffee • Fresh • Mood</div>
+
+            <h1>Зерна для <span>настроения</span></h1>
+
+            <p class="hero-description">
+                Начните день с наших зерен
+            </p>
+        </div>
+
+        <div class="hero-decoration">☕</div>
+    </section>
+
+    <!-- Центральная надпись -->
+    <section class="slogan">
+        <div class="slogan-label">Каждое утро начинается здесь</div>
+
+        <h2>
+            Пока вы спите,<br>
+            мы уже варим для вас <span>кофе</span>
+        </h2>
+    </section>
+
+    <!-- Названия напитков в одну линию -->
+    <section class="drink-line-section" id="drinks">
+        <h2 class="section-title">Напитки</h2>
+
+        <p class="section-subtitle">
+            Выберите свой любимый вкус
+        </p>
+
+        <div class="drink-line">
+
+            <a href="#cappuccino" class="drink-link">
+                <img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?w=150&h=150&fit=crop" alt="Капучино">
+                Капучино
+            </a>
+
+            <a href="#espresso" class="drink-link">
+                <img src="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=150&h=150&fit=crop" alt="Эспрессо">
+                Эспрессо
+            </a>
+
+            <a href="#latte" class="drink-link">
+                <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=150&h=150&fit=crop" alt="Латте">
+                Латте
+            </a>
+
+        </div>
+    </section>
+
+    <!-- Карточки напитков -->
+    <section class="products" id="products">
+        <h2 class="section-title">Наши напитки</h2>
+
+        <p class="section-subtitle">
+            Любимые кофейные сочетания
+        </p>
+
+        <div class="products-grid">
+
+            <article class="card" id="cappuccino">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?w=500&h=600&fit=crop" alt="Чашка капучино">
+                </div>
+
+                <div class="card-content">
+                    <h3>Капучино</h3>
+                    <p>Крепкий эспрессо и нежная молочная пена.</p>
+                </div>
+            </article>
+
+            <article class="card" id="espresso">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=500&h=600&fit=crop" alt="Чашка эспрессо">
+                </div>
+
+                <div class="card-content">
+                    <h3>Эспрессо</h3>
+                    <p>Насыщенный вкус и яркий кофейный аромат.</p>
+                </div>
+            </article>
+
+            <article class="card" id="latte">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500&h=600&fit=crop" alt="Стакан латте">
+                </div>
+
+                <div class="card-content">
+                    <h3>Латте</h3>
+                    <p>Мягкий кофейный вкус с большим количеством молока.</p>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- Теги -->
+    <section class="tags-section" id="atmosphere">
+        <h2 class="section-title">Маленькие радости</h2>
+
+        <p class="section-subtitle">
+            Всё для вашего хорошего настроения
+        </p>
+
+        <div class="tags">
+            <div class="tag">Свежие зерна</div>
+            <div class="tag">Натуральный кофе</div>
+            <div class="tag">Утренний ритуал</div>
+            <div class="tag">Уютная атмосфера</div>
+            <div class="tag">Любимые напитки</div>
+            <div class="tag">Хорошее настроение</div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <h2>Зерна для настроения</h2>
+    <p>Пусть каждое утро будет вкусным.</p>
+</footer>
+
+</body>
+</html>
